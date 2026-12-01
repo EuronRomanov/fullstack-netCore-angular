@@ -34,17 +34,17 @@ namespace server.Controllers
         {
             ResponseDto response=new ResponseDto();
             ProductPagination res=await catalogService.GetAllProducts(req);
-            response.Data=new ProductPagination()
+            response.Data=new ProductPaginationRes()
             {
               PageIndex=res.PageIndex,
               PageSize=res.PageSize,
-              Data=mapper.Map<IReadOnlyList<ProductResDto>>(res.Data),
+               Data=mapper.Map<IReadOnlyList<ProductResDto>>(res.Data),
               Count=res.Count,
               MinPrice=res.MinPrice,
-              MaxPrice=res.MaxPrice
+              MaxPrice=res.MaxPrice,
+             
             };
-            Pagination<Product>products=await catalogService.GetAllProducts(req);
-            response.Data=products;
+           
             return Ok(response);
         }
         
@@ -186,7 +186,7 @@ return BadRequest(response);
         {
             ResponseDto response=new ResponseDto();
             IEnumerable<Brand>brands=await catalogService.GetAllBrand();
-            response.Data=brands;
+            response.Data=mapper.Map<IEnumerable<BrandResDto>>(brands);
             return Ok(response);
         }
 
