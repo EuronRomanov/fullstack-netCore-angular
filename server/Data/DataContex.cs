@@ -28,7 +28,18 @@ namespace server.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<ProductReview>().HasOne(r=>r.Product).WithMany(p=>p.ProductReviews).HasForeignKey(r=>r.ProductId);
-            modelBuilder.Entity<Product>().Property(p=>p.Price).HasPrecision(18,2);
+            //modelBuilder.Entity<Product>().Property(p=>p.OriginalPrice).HasPrecision(18,2);
+            modelBuilder.Entity<Product>(entity =>
+            {
+                entity.Property(p=>p.OriginalPrice)
+                .HasPrecision(18,2);
+
+                entity.Property(p=>p.DiscountPercentage)
+                .HasColumnType("decimal(5,2)").IsRequired(false);
+
+                 entity.Property(p=>p.DiscountAmount)
+                .HasColumnType("decimal(18,2)").IsRequired(false);
+            });
             
             modelBuilder.Entity<Product>()
         .HasOne(p => p.Thumbnail)

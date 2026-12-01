@@ -19,7 +19,9 @@ namespace server.Mapper
             .ForMember(x=>x.Image,opt=>opt.Ignore());
             CreateMap<CreateCategoryReq,Category>()
              .ForMember(x=>x.Image,opt=>opt.Ignore());
-
+            CreateMap<Category,CategoryResDto>();
+            CreateMap<Brand,BrandResDto>();
+            CreateMap<Product,ProductResDto>();
 
 
 

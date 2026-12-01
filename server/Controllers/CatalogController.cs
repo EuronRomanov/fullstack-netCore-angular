@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using server.Dto;
 using server.Entities;
 using server.Interface.Repository;
 using server.Interface.Service;
+
 
 namespace server.Controllers
 {
@@ -17,10 +19,12 @@ namespace server.Controllers
        // private readonly IProductRepository productRepository;                                                                                                                                                                                              
 
         private readonly ICatalogService catalogService;
-        public CatalogController(ICatalogService catalogService)
+        private readonly IMapper mapper;
+        public CatalogController(ICatalogService catalogService,IMapper mapper)
         {
           //  this.productRepository=productRepository;
           this.catalogService=catalogService;
+          this.mapper=mapper;
         }
 
 
@@ -29,6 +33,16 @@ namespace server.Controllers
          public async Task<ActionResult<ResponseDto>> GetAllProducts(CatalogSpec req)
         {
             ResponseDto response=new ResponseDto();
+            ProductPagination res=await catalogService.GetAllProducts(req);
+            response.Data=new ProductPagination()
+            {
+              PageIndex=res.PageIndex,
+              PageSize=res.PageSize,
+              Data=mapper.Map<IReadOnlyList<ProductResDto>>(res.Data),
+              Count=res.Count,
+              MinPrice=res.MinPrice,
+              MaxPrice=res.MaxPrice
+            };
             Pagination<Product>products=await catalogService.GetAllProducts(req);
             response.Data=products;
             return Ok(response);
@@ -132,7 +146,7 @@ return BadRequest(response);
         {
             ResponseDto response=new ResponseDto();
             IEnumerable<Category>categories=await catalogService.GetAllCategory();
-            response.Data=categories;
+          response.Data=mapper.Map<IEnumerable<CategoryResDto>>(categories);
             return Ok(response);
         }
 

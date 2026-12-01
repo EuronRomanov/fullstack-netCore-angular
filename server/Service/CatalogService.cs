@@ -113,7 +113,7 @@ namespace server.Service
             return await categoryRepository.GetAllIncludingImage();
         }
 
-        public async Task<Pagination<Product>> GetAllProducts(CatalogSpec inData)
+        public async Task<ProductPagination> GetAllProducts(CatalogSpec inData)
         {
             return await  productRepository.GetAllIncludingChildEntities(inData);
         }

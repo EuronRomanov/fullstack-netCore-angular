@@ -18,25 +18,29 @@ namespace server.Repository
         this.contex=contex;
         }
 
-        public async Task<Pagination<Product>> GetAllIncludingChildEntities(CatalogSpec inData)
+        public async Task<ProductPagination> GetAllIncludingChildEntities(CatalogSpec inData)
         {
 
-        IQueryable<Product> productQuery=contex.products.AsQueryable();
+        IQueryable<Product> productQuery=contex.products
+        .Include(p=>p.Category)
+        .Include(p=>p.Brand)
+        .Include(p=>p.Thumbnail)
+        .AsQueryable();
 
-            if (!string.IsNullOrEmpty(inData.search))
+            if (!string.IsNullOrEmpty(inData.Search))
             {
-                 productQuery= productQuery.Where(p=>p.Name.Contains(inData.search));
+                 productQuery= productQuery.Where(p=>p.Name.Contains(inData.Search));
             }
 
-              if (inData.minPrice.HasValue)
+              if (inData.MinPrice.HasValue)
             {
-                 productQuery= productQuery.Where(p=>p.Price>=inData.minPrice);
+                 productQuery= productQuery.Where(p=>p.OriginalPrice>=inData.MinPrice);
             }
 
 
-              if (inData.inStock.HasValue)
+              if (inData.InStock.HasValue)
             {
-                if (inData.inStock == true)
+                if (inData.InStock == true)
                 {
                     productQuery= productQuery.Where(p=>p.StackQuantity>0);
 
@@ -48,56 +52,54 @@ namespace server.Repository
                 }
             }
 
-              if (inData.categoryId.HasValue)
+              if (inData.CategoryIds !=null && inData.CategoryIds.Length>0)
             {
-                 productQuery= productQuery.Where(p=>p.CategoryId==inData.categoryId);
+                 productQuery= productQuery.Where(p=>inData.CategoryIds.Contains(p.CategoryId));
             }
-              if (inData.brandId.HasValue)
+              if (inData.BrandIds !=null && inData.BrandIds.Length>0)
             {
-                 productQuery= productQuery.Where(p=>p.BrandId==inData.brandId);
+                 productQuery= productQuery.Where(p=>inData.BrandIds.Contains(p.BrandId));
             }
 
 
-            if(!string.IsNullOrEmpty(inData.sort))
+            if(!string.IsNullOrEmpty(inData.Sort))
             {
-                if (inData.sort.ToLower() == "price")
-                {
-                    if (inData.sortOrder.ToLower() == "des")
-                    {
-                        productQuery=productQuery.OrderByDescending(p=>p.Price);
-                    }
-                    else
-                    {
-                        productQuery=productQuery.OrderBy(p=>p.Price);
+                
 
-                    }
-                }
-                if (inData.sort == "name")
-                {
-                     if (inData.sortOrder.ToLower() == "des")
+                    switch (inData.Sort.ToLower())
                     {
-                        productQuery=productQuery.OrderByDescending(p=>p.Name);
+                        case "price_htl":
+                        productQuery=productQuery.OrderByDescending(p=>p.OriginalPrice);
+                        break;
+                        case "price_lth":
+                        productQuery=productQuery.OrderBy(p=>p.OriginalPrice);
+                        break;
+                        case "featured":
+                        productQuery=productQuery.OrderByDescending(p=>p.IsFeatured);
+                        break;
+                        case "rating":
+                        productQuery=productQuery.OrderBy(p=>p.AverageRating);
+                        break;
+                        case "newest":
+                        productQuery=productQuery.OrderByDescending(p=>p.CreateDate);
+                        break;
                     }
-                    else
-                    {
-                        productQuery=productQuery.OrderBy(p=>p.Name);
-
-                    }
-                }
 
 
             }
 
 
-return new Pagination<Product>()
+return new ProductPagination()
 {
-    PageIndex=inData.pageIndex,
-    PageSize=inData.pageSize,
-    Count=await contex.products.CountAsync(),
+    PageIndex=inData.PageIndex,
+    PageSize=inData.PageSize,
     Data=await productQuery
-            .Skip((inData.pageIndex-1)* inData.pageSize)
-            .Take(inData.pageSize)
-            .ToListAsync()
+            .Skip((inData.PageIndex-1)* inData.PageSize)
+            .Take(inData.PageSize)
+            .ToListAsync(),
+    Count=await contex.products.CountAsync(),
+    MinPrice=await contex.products.MinAsync(p=>p.OriginalPrice),
+    MaxPrice= await contex.products.MaxAsync(p=>p.OriginalPrice),
 };
 
           /*  return await productQuery

@@ -11,14 +11,38 @@ namespace server.Entities
         public int Id { get; set; }
         public string Name { get; set; }= string.Empty;
         public string Description { get; set; }= string.Empty;
-        public decimal Price { get; set; }
+        public decimal OriginalPrice { get; set; }
+        public decimal? DiscountPercentage {get; set;}
+        public decimal? DiscountAmount {get; set;}
+        public decimal NewPrice{
+            get{
+                if(DiscountPercentage.HasValue && DiscountPercentage.Value > 0)
+                {
+                    return OriginalPrice-(OriginalPrice*DiscountPercentage.Value/100);
+                }
+                if(DiscountAmount.HasValue && DiscountAmount.Value > 0)
+                {
+                    return OriginalPrice-DiscountAmount.Value;
+                }
+                return OriginalPrice;
+            }
+        }
+
+        public bool IsOnDiscount
+        {
+            get
+            {
+                return DiscountPercentage.HasValue && DiscountPercentage.Value >0 ||
+                DiscountAmount.HasValue && DiscountAmount.Value>0;
+            }
+        }
         public int  StackQuantity{ get; set; }
         public double AverageRating { get; set; }
         public int TotalReviews { get; set; }
         public bool InStock { 
             get{return StackQuantity>0?true:false;}  
             }
-        public bool InFeatured { get; set; }=false;
+        public bool IsFeatured { get; set; }=false;
         public int CategoryId { get; set; }
 
         public Category Category{ get; set; }
