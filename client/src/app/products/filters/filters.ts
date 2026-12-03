@@ -1,5 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { BrandResDto, CategoryResDto } from '../../core/Models/catalog';
+import { Observable, tap } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { selectBrands, selectCategories } from '../../redux/catalog/catalog.selector';
+import { loadBrands } from '../../redux/catalog/catalog.action';
 
 @Component({
   selector: 'app-filters',
@@ -7,45 +11,29 @@ import { BrandResDto, CategoryResDto } from '../../core/Models/catalog';
   styleUrl: './filters.css',
   templateUrl: './filters.html',
 })
-export class Filters {
-  categories:CategoryResDto[]=[
-    {
-      id:1,
-      name:'TV',
-      image:null
+export class Filters implements OnInit {
+  categories$:Observable<CategoryResDto[]>
 
-    },
-     {
-      id:2,
-      name:'Mobile',
-      image:null
-      
-    },
-     {
-      id:3,
-      name:'Camera',
-      image:null
-      
-    },
-     {
-      id:4,
-      name:'Computer',
-      image:null
-      
-    }
-
-  ]
-
-  brands:BrandResDto[]=[
-     {
-      id:1,
-      name:'xiomi',
-      image:null
-      
-    }
-  ]
+  brands$:Observable<BrandResDto[]> 
  // minPrice:number=0;
   //maxPrice:number=300;
+
+  constructor(private store:Store){
+    this.categories$=this.store.select(selectCategories);
+    this.brands$=this.store.select(selectBrands);
+  }
+
+
+ngOnInit(): void {
+  this.brands$.pipe(
+    tap(brands=>{
+      if (brands.length===0) {
+        this.store.dispatch(loadBrands());
+      }
+    })
+  )
+  .subscribe()
+}
 
   ratings=[
     {value:5,selected:false},

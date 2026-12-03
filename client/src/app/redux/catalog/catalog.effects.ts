@@ -2,7 +2,7 @@ import { Injectable, inject } from "@angular/core"; // ✅ Importa inject
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, map, mergeMap, of } from "rxjs";
 import { Catalog } from "../../core/Services/catalog";
-import { loadCategories, loadCategoriesFailure, loadCategoriesSucess } from "./catalog.action";
+import { loadBrands, loadBrandsFailure, loadBrandSucess, loadCategories, loadCategoriesFailure, loadCategoriesSucess } from "./catalog.action";
 
 @Injectable()
 export class CatalogEffects {
@@ -26,4 +26,18 @@ export class CatalogEffects {
             )
         )
     );
+
+    loadBrands$=createEffect(()=>
+        this.actions$.pipe(
+            ofType(loadBrands),
+            mergeMap(()=>
+                this.catalogService.getBrands().pipe(
+                    map((res)=>{
+                        return res.isSuccessed?loadBrandSucess({brands:res.data?res.data:[]}):loadBrandsFailure({error:res.message})
+                    }),
+                    catchError((error)=>of(loadBrandsFailure({error})))
+                )
+            )
+        )
+    )
 }

@@ -8,3 +8,7 @@ export const selectCategories=createSelector(
     selectCatalogsState,
     (state:CatalogState)=>state.categories
 )
+export const selectBrands=createSelector(
+    selectCatalogsState,
+    (state:CatalogState)=>state.brands
+)
