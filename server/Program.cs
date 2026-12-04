@@ -129,7 +129,11 @@ try
     app.UseStaticFiles(new StaticFileOptions
     {
         FileProvider = new PhysicalFileProvider(uploadsPath),
-        RequestPath = "/image"
+        RequestPath = "/image",
+        OnPrepareResponse = ctx =>
+        {
+            ctx.Context.Response.Headers.Append("Access-Control-Allow-Origin","http://localhost:4200");
+        }
     });
 
 
