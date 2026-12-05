@@ -20,7 +20,7 @@
         </div>
 
         <div class="row">
-            <owl-carousel-o [options]="customOptions">
+            <owl-carousel-o *ngIf="(categories$ | async)?.length" [options]="customOptions">
 
                 @for (cat of categories$ | async; track cat.id) {
                 <ng-template carouselSlide [id]="cat.id.toString()">
