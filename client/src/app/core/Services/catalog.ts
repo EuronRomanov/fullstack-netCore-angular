@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ResponseDto } from '../Models/response';
-import { BrandResDto, CategoryResDto } from '../Models/catalog';
+import { BrandResDto, CategoryResDto, ProductFilters, ProductPaginationRes } from '../Models/catalog';
 
 @Injectable({
     providedIn:'root'
@@ -15,5 +15,9 @@ export class Catalog {
 
      getBrands(){
         return this.http.get<ResponseDto<BrandResDto[]>>('catalog/brand/getall');
+    }
+
+    getProducts(filter:ProductFilters){
+        return this.http.post<ResponseDto<ProductPaginationRes>>('catalog/product/getall',filter);
     }
 }

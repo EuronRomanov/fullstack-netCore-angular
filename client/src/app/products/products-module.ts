@@ -14,20 +14,23 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatSelectModule } from '@angular/material/select';
 import { SharedModule } from '../shared/shared-module';
 import { SortHeader } from './sort-header/sort-header';
+import { ProductCard } from './product-card/product-card';
+import { MatCardModule } from '@angular/material/card';
 
 @NgModule({
-  declarations: [Products, Pagination, Filters, SortHeader],
+  declarations: [Products, Pagination, Filters, SortHeader, ProductCard],
   imports: [
     CommonModule,
     ProductsRoutingModule,
     MatButtonModule,
     MatIcon,
+    MatButtonModule,
     MatCheckboxModule,
     MatButtonToggleModule,
     MatSliderModule,
     MatSelectModule,
+    MatCardModule,
     SharedModule,
-
   ],
 })
 export class ProductsModule {}

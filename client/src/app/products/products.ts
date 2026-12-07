@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ProductFilters, ProductResDto } from '../core/Models/catalog';
+import { Catalog } from '../core/Services/catalog';
 
 @Component({
   selector: 'app-products',
@@ -6,7 +8,23 @@ import { Component } from '@angular/core';
   styleUrl: './products.css',
   templateUrl: './products.html',
 })
-export class Products {
+export class Products implements OnInit {
+products:ProductResDto[]=[];
+initialFilters:ProductFilters={
+  pageIndex:1,
+  pageSize:10
+};
+
+constructor(private catalogService: Catalog){}
+
+ngOnInit(): void {
+  this.catalogService.getProducts(this.initialFilters).subscribe((res)=>{
+    if(res.data?.data){
+      this.products=res.data?.data;
+    }
+  })
+}
+
   pageIndex!:number;
   display(pageIndex:number){
     this.pageIndex=pageIndex;

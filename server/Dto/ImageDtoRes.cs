@@ -8,7 +8,8 @@
 
         public string ImageUrl
         {
-            get { return Path.Combine("image", _imageUrl); }
+            //get { return Path.Combine("image", _imageUrl); }
+            get { return _imageUrl; }
             set { this._imageUrl = value; }
         }
     }
