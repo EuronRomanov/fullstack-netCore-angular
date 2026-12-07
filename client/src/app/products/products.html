@@ -5,9 +5,10 @@
         </div>
         <div class="col-9">
             <app-sort-header (sortHeaderChanges)="sortFiltersChanged($event)"></app-sort-header>
-             <div class="product-grid-3">
+             <!-- ✅ Usamos async. Si no hay datos, no renderiza nada -->
+            <div class="product-grid-3" *ngIf="products$ | async as products">
                 <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
-             </div>
+            </div>
 <app-pagination [pageItems]="500" [pageSize]="5" [currentPage]="1" (pageChange)="display($event)"></app-pagination>
 
         </div>
