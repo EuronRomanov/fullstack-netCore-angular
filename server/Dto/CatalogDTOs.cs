@@ -12,7 +12,7 @@ namespace server.Dto
         public string Description { get; set; }
         public decimal OriginalPrice { get; set; }
         public int  StackQuantity{ get; set; }
-        public bool InFeatured { get; set; }=false;
+        public bool IsFeatured { get; set; }=false;
         public int CategoryId { get; set; }
 
         public int BrandId { get; set; }
