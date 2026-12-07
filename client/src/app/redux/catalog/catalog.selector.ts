@@ -12,3 +12,13 @@ export const selectBrands=createSelector(
     selectCatalogsState,
     (state:CatalogState)=>state.brands
 )
+
+export const selectProducts = createSelector(
+    selectCatalogsState,
+    (state: CatalogState) => state.products
+)
+
+export const selectTotalProducts = createSelector(
+    selectCatalogsState,
+    (state: CatalogState) => state.totalProducts
+)
