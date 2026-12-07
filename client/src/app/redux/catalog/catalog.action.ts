@@ -1,5 +1,6 @@
 import { createAction, props } from "@ngrx/store";
-import { BrandResDto, CategoryResDto } from "../../core/Models/catalog";
+import { BrandResDto, CategoryResDto,ProductFilters, ProductPaginationRes } from "../../core/Models/catalog";
+
 
 export const loadCategories=createAction('[Category] Load Categories');
 
@@ -25,3 +26,20 @@ export const loadBrandsFailure=createAction(
     '[Brand] Load Brands Failure',
     props<{error:any}>()
 )
+
+
+
+export const loadProducts = createAction(
+    '[Product] Load Products',
+    props<{ filters: ProductFilters }>() // ✅ Recibe los filtros (paginación, etc)
+);
+
+export const loadProductsSuccess = createAction(
+    '[Product] Load Products Success',
+    props<{ products: ProductPaginationRes }>() // ✅ Recibe la paginación completa
+);
+
+export const loadProductsFailure = createAction(
+    '[Product] Load Products Failure',
+    props<{ error: any }>()
+);
