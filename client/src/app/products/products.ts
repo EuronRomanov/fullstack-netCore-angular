@@ -19,7 +19,14 @@ totalProducts$: Observable<number>;
   
 initialFilters:ProductFilters={
   pageIndex:1,
-  pageSize:10
+  pageSize:10,
+  categoryIds: [],
+    brandIds: [],
+    minPrice: undefined,
+    maxPrice: undefined,
+    inStock: undefined,
+    sort: 'featured',
+    sortOrder: 'asc'
 };
 
 constructor(private store: Store<AppState>){
@@ -29,23 +36,39 @@ constructor(private store: Store<AppState>){
 
 ngOnInit(): void {
       // ✅ Despachamos la acción con los filtros
-  this.store.dispatch(loadProducts({ filters: this.initialFilters }));
+   this.loadProductsWithFilters();
 }
 
+    loadProductsWithFilters() {
+    this.store.dispatch(loadProducts({ filters: this.currentFilters }));
+  }
+
+ 
+
+   
+
   pageIndex!:number;
-  display(pageIndex:number){
-    this.pageIndex=pageIndex;
+   // ✅ Escuchar cambios de página
+  display(pageIndex: number) {
+    this.currentFilters.pageIndex = pageIndex;
+    this.loadProductsWithFilters();
   }
 
   filters!:object;
-  filtersChanged(filters:object){
-    console.log(filters);
-    this.filters=filters;
+  filtersChanged(filters: any) {
+    //console.log('Filtros recibidos:', filters);
+    // Actualizamos los filtros actuales
+    this.currentFilters = { ...this.currentFilters, ...filters, pageIndex: 1 }; // Resetear a página 1
+    this.loadProductsWithFilters();
   }
 
   sortFilters!:object;
-  sortFiltersChanged(filters:object){
-    console.log(filters);
-    this.sortFilters=filters;
+    sortFiltersChanged(sortFilter: any) {
+    //console.log('Sort recibido:', sortFilter);
+    this.currentFilters.pageSize = sortFilter.itemsToShow;
+    this.currentFilters.sort = sortFilter.sortBy;
+    this.currentFilters.sortOrder = sortFilter.sortOrder || 'asc'; // Si no viene, por defecto asc
+    this.currentFilters.pageIndex = 1; // Resetear a página 1
+    this.loadProductsWithFilters();
   }
 }
