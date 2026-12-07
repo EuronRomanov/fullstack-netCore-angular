@@ -3,7 +3,7 @@
         <span class="badge sale-badge" *ngIf="product.isFeatured">Featured</span>
         <span class="badge" *ngIf="product.isOnDiscount">{{product.discountPercentage}}%</span>
     </div>
-    <img mat-card-image [src]="imageUrl+product.thumbnail?.imageUrl" alt="{{product.name}}">
+    <img mat-card-image [src]="imageUrl+'/'+product.thumbnail?.imageUrl" alt="{{product.name}}">
     <div class="action-icons">
         <button mat-icon-button><mat-icon>visibility</mat-icon></button>
         <button mat-icon-button><mat-icon>favorite</mat-icon></button>

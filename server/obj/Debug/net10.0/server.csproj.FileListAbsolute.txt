@@ -180,7 +180,7 @@ C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\jsmodules\jsmodules.build.
 C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\scopedcss\bundle\server.styles.css
 C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\compressed\xxiopzyldd-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\compressed\mjyuy428kb-{0}-iawnm0u9oe-iawnm0u9oe.gz
+C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\compressed\mjyuy428kb-{0}-hex30z8429-hex30z8429.gz
 C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\compressed\aqz54qbld1-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\compressed\g9gp0teiow-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\Users\pc1\Documents\EShop\server\obj\Debug\net10.0\staticwebassets.build.json
