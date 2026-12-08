@@ -44,8 +44,8 @@ ngOnInit(): void {
 
   ];
 
-  @Input() selectedCategoryIds:number[]=[];
-  @Input() selectedBrandIds:number[]=[];
+   @Input() selectedCategoryIds: number[] = [];
+  @Input() selectedBrandIds: number[] = [];
   @Input() selectedStockType:boolean=true;
   @Input() selectedRating:number[]=[];
 
@@ -107,8 +107,8 @@ toggleStock(value:boolean){
 
  applyFilters(){
   const selectedFilters={
-    categoryId:this.selectedCategoryIds,
-    brandId:this.selectedBrandIds,
+    categoryIds: this.selectedCategoryIds, // ✅ Plural
+      brandIds: this.selectedBrandIds, 
     minPrice:this.selectedMinPrice,
     maxPrice:this.maxPrice,
     stockType:this.selectedStockType,
