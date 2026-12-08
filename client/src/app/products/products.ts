@@ -67,7 +67,6 @@ ngOnInit(): void {
     //console.log('Sort recibido:', sortFilter);
     this.currentFilters.pageSize = sortFilter.itemsToShow;
     this.currentFilters.sort = sortFilter.sortBy;
-    this.currentFilters.sortOrder = sortFilter.sortOrder || 'asc'; // Si no viene, por defecto asc
     this.currentFilters.pageIndex = 1; // Resetear a página 1
     this.loadProductsWithFilters();
   }
