@@ -14,7 +14,7 @@
             <mat-form-field appearance="outline" class="show-dropdown">
                 <mat-label>Sort by</mat-label>
                 <mat-select [(value)]="sortBy" (selectionChange)="sortByChange($event)">
-                    <mat-option *ngFor="let option of sortOptions" [value]="option">{{option}}</mat-option>
+                    <mat-option *ngFor="let option of sortOptions" [value]="option.value">{{option.label}}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
