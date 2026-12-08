@@ -9,10 +9,16 @@ import { MatSelectChange } from '@angular/material/select';
 })
 export class SortHeader {
  readonly showOptions:number[]=[10,20,30,50,100];
-  readonly sortOptions:string[]=['Featured','Price:Low to High','Price:High to Low','Rating','Newest'];
+   readonly sortOptions: { label: string, value: string }[] = [
+    { label: 'Featured', value: 'featured' },
+    { label: 'Price: Low to High', value: 'price_lth' },
+    { label: 'Price: High to Low', value: 'price_htl' },
+    { label: 'Rating', value: 'rating' },
+    { label: 'Newest', value: 'newest' }
+  ];
 
 @Input()  itemsToShow:number=10;
-@Input()  sortBy:string="Featured";
+@Input()  sortBy:string='featured';
 
 @Output() sortHeaderChanges=new EventEmitter<any>();
 
