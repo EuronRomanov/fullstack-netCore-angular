@@ -9,7 +9,13 @@
             <div class="product-grid-3" *ngIf="products$ | async as products">
                 <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
             </div>
-<app-pagination [pageItems]="500" [pageSize]="5" [currentPage]="1" (pageChange)="display($event)"></app-pagination>
+<app-pagination 
+                *ngIf="totalProducts$ | async as total"
+                [pageItems]="total" 
+                [pageSize]="currentFilters.pageSize" 
+                [currentPage]="currentFilters.pageIndex"
+                (pageChange)="display($event)">
+            </app-pagination>
 
         </div>
     </div>
