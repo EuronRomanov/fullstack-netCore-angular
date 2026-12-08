@@ -1,10 +1,12 @@
 <div class="container my-5">
     <div class="row">
         <div class="col-3">
-            <app-filters (filtersChanged)="filtersChanged($event)"></app-filters>
+            <app-filters (filtersChanged)="filtersChanged($event)" [minPrice]="0" 
+                [maxPrice]="300"></app-filters>
         </div>
         <div class="col-9">
-            <app-sort-header (sortHeaderChanges)="sortFiltersChanged($event)"></app-sort-header>
+            <app-sort-header (sortHeaderChanges)="sortFiltersChanged($event)"  [itemsToShow]="currentFilters.pageSize"
+                [sortBy]="currentFilters.sort!"></app-sort-header>
              <!-- ✅ Usamos async. Si no hay datos, no renderiza nada -->
             <div class="product-grid-3" *ngIf="products$ | async as products">
                 <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
