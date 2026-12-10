@@ -1,6 +1,6 @@
 import { createReducer, on } from "@ngrx/store";
 import { BrandResDto, CategoryResDto,ProductResDto } from "../../core/Models/catalog";
-import { loadBrands, loadBrandsFailure, loadBrandSucess, loadCategories, loadCategoriesFailure, loadCategoriesSucess } from "./catalog.action";
+import { loadBrands, loadBrandsFailure, loadBrandSucess, loadCategories, loadCategoriesFailure, loadCategoriesSucess, loadProducts, loadProductsFailure, loadProductsSuccess } from "./catalog.action";
 
 
 export interface CatalogState{

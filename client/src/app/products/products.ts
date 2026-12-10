@@ -17,7 +17,7 @@ export class Products implements OnInit {
 products$: Observable<ProductResDto[]>;
 totalProducts$: Observable<number>;
   
-initialFilters:ProductFilters={
+currentFilters:ProductFilters={
   pageIndex:1,
   pageSize:10,
   categoryIds: [],
@@ -50,7 +50,12 @@ ngOnInit(): void {
   pageIndex!:number;
    // ✅ Escuchar cambios de página
   display(pageIndex: number) {
-    this.currentFilters.pageIndex = pageIndex;
+
+    this.currentFilters={
+      ...this.currentFilters,
+      pageIndex:pageIndex+1
+    };
+    
     this.loadProductsWithFilters();
   }
 
@@ -65,9 +70,14 @@ ngOnInit(): void {
   sortFilters!:object;
     sortFiltersChanged(sortFilter: any) {
     //console.log('Sort recibido:', sortFilter);
-    this.currentFilters.pageSize = sortFilter.itemsToShow;
-    this.currentFilters.sort = sortFilter.sortBy;
-    this.currentFilters.pageIndex = 1; // Resetear a página 1
+    this.currentFilters={
+ ...this.currentFilters,
+pageSize : sortFilter.itemsToShow,
+sort : sortFilter.sortBy,
+pageIndex : 1
+    };
+   
+   // Resetear a página 1
     this.loadProductsWithFilters();
   }
 }

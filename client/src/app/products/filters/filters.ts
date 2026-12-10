@@ -68,32 +68,30 @@ maxPriceChange(priceData:any){
 
 
 toggleRating(ratingValue:number){
-  const index=this.selectedRating.indexOf(ratingValue);
-  if (index===-1) {
-    this.selectedRating.push(ratingValue);
+  if (this.selectedRating.includes(ratingValue)) {
+    this.selectedRating=this.selectedRating.filter(val=>val!==ratingValue);
   } else {
-    this.selectedRating.splice(index,1);
+    this.selectedRating=[...this.selectedRating,ratingValue];
   }
   this.applyFilters();
 }
 
 
 toggleCategory(categoryValue:number){
-  const index=this.selectedCategoryIds.indexOf(categoryValue);
-  if (index===-1) {
-    this.selectedCategoryIds.push(categoryValue);
+ 
+  if (this.selectedCategoryIds.includes(categoryValue)) {
+    this.selectedCategoryIds=this.selectedCategoryIds.filter(id=>id!==categoryValue);
   } else {
-    this.selectedCategoryIds.splice(index,1);
+    this.selectedCategoryIds=[...this.selectedCategoryIds,categoryValue];
   }
   this.applyFilters();
 }
 
 toggleBrand(brandValue:number){
-  const index=this.selectedBrandIds.indexOf(brandValue);
-  if (index===-1) {
-    this.selectedBrandIds.push(brandValue);
+  if (this.selectedBrandIds.includes(brandValue)) {
+    this.selectedBrandIds=this.selectedBrandIds.filter(id=>id!==brandValue);
   } else {
-    this.selectedBrandIds.splice(index,1);
+    this.selectedBrandIds=[...this.selectedBrandIds,brandValue];
   }
   this.applyFilters();
 }
