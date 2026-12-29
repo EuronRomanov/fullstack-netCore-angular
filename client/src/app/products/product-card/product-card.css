@@ -70,9 +70,14 @@
     color: gray;
 }
 .product-name{
-    font-size: 10px;
-    font-width: 500;
-    margin: 10px 0;
+      font-size: 10px;
+  font-weight: 500; /* ✅ corregido font-width */
+  margin: 10px 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 .rating{
     display: flex;
@@ -106,11 +111,4 @@
     display: flex;
     justify-content: space-between;
     padding: 0 8px;
-}
-.product-name{
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-            line-clamp: 2;
-    -webkit-box-orient: vertical;
 }
