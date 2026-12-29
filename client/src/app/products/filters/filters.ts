@@ -108,7 +108,7 @@ toggleStock(value:boolean){
     categoryIds: this.selectedCategoryIds, // ✅ Plural
       brandIds: this.selectedBrandIds, 
     minPrice:this.selectedMinPrice,
-    maxPrice:this.maxPrice,
+    maxPrice:this.selectedMaxPrice,
     stockType:this.selectedStockType,
     ratings:this.selectedRating
   };
