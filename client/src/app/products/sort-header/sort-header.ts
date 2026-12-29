@@ -19,7 +19,7 @@ export class SortHeader {
 
 @Input()  itemsToShow:number=10;
 @Input()  sortBy:string='featured';
-
+ @Input() totalProducts: number = 0;
 @Output() sortHeaderChanges=new EventEmitter<any>();
 
 itemsToShowChange(obj:MatSelectChange){
