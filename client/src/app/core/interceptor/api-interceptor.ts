@@ -8,29 +8,28 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   const apiUrl = inject(BASE_API);
   const authService = inject(AuthService);
 
-  // 1. Obtener el token
   const accessToken = authService.getAccessToken();
 
-  // 2. Clonar la petición y añadir el token y la URL base
+  const buildUrl = (url: string) =>
+    url.startsWith('http') ? url : `${apiUrl}/${url.replace(/^\/+/, '')}`;
+
   let authReq = req;
   if (!req.url.startsWith('http')) {
     authReq = req.clone({
-      url: `${apiUrl}/${req.url}`,
+      url: buildUrl(req.url),
       setHeaders: accessToken ? { Authorization: `Bearer ${accessToken}` } : {}
     });
   }
 
-  // 3. Manejar la respuesta y el error 401
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401 && authService.getRefreshToken()) {
-        // Intentar refresh
-        return authService.refreshToken(authService.getRefreshToken()!, accessToken!).pipe(
+        return authService.refreshToken(authService.getRefreshToken()!, accessToken ?? '').pipe(
           switchMap((response: any) => {
             if (response.isSuccessed && response.data) {
               authService.saveTokens(response.data.accessToken, response.data.refreshToken);
               const retryReq = req.clone({
-                url: `${apiUrl}/${req.url}`,
+                url: buildUrl(req.url),
                 setHeaders: { Authorization: `Bearer ${response.data.accessToken}` }
               });
               return next(retryReq);
