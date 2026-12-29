@@ -18,7 +18,7 @@ export const loadCategoriesFailure=createAction(
 export const loadBrands=createAction('[Brand] Load Brands');
 
 export const loadBrandSucess=createAction(
-    '[Brand] Load Categories Sucess',
+    '[Brand] Load Brands Success',
     props<{brands:BrandResDto[]}>()
 )
 
